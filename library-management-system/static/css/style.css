@@ -1,0 +1,510 @@
+/* =========================================================================
+   The Library Ledger — stylesheet
+   Visual identity: a library card-catalog cabinet. Deep forest green +
+   brass for the cabinet/sidebar, warm index-card parchment for content,
+   a rubber-stamp red for due dates / fines (the signature motif).
+   ========================================================================= */
+
+:root {
+  --forest:        #1F3A2E;
+  --forest-dark:   #142720;
+  --brass:         #B8954A;
+  --brass-light:   #D8BD7E;
+  --parchment:     #F4EFDD;
+  --parchment-2:   #ECE4C8;
+  --rule-line:     #D9CDA6;
+  --ink:           #2B2620;
+  --ink-soft:      #5C5546;
+  --stamp-red:     #A23B2E;
+  --stamp-red-bg:  #F3DAD3;
+  --paper-white:   #FBF9F1;
+  --green-ok:      #2F5B45;
+  --green-ok-bg:   #DCE8DD;
+
+  --radius: 4px;
+  --shadow-card: 0 1px 0 rgba(43,38,32,0.08), 0 8px 20px -12px rgba(43,38,32,0.35);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .display {
+  font-family: 'Lora', Georgia, serif;
+  margin: 0;
+}
+
+.mono { font-family: 'IBM Plex Mono', monospace; }
+
+button, input, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* ------------------------------------------------------------------ */
+/* App shell                                                           */
+/* ------------------------------------------------------------------ */
+
+.app {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  min-height: 100vh;
+}
+
+/* ------------------------------------------------------------------ */
+/* Sidebar — "the cabinet"                                             */
+/* ------------------------------------------------------------------ */
+
+.cabinet {
+  background: var(--forest);
+  color: var(--parchment);
+  display: flex;
+  flex-direction: column;
+  padding: 28px 0 20px;
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,0.03), transparent 120px);
+}
+
+.cabinet-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 22px 26px;
+  border-bottom: 1px solid rgba(216,189,126,0.25);
+  margin-bottom: 18px;
+}
+
+.cabinet-brand-mark {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: 2px solid var(--brass);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Lora', serif;
+  font-weight: 700;
+  color: var(--brass-light);
+  font-size: 14px;
+}
+
+.cabinet-brand h1 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--paper-white);
+  line-height: 1.25;
+}
+
+.cabinet-brand p {
+  margin: 2px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brass-light);
+}
+
+.drawers {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 12px;
+  flex: 1;
+}
+
+.drawer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  color: rgba(244,239,221,0.78);
+  padding: 11px 12px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.drawer-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--brass);
+  border: 1px solid rgba(184,149,74,0.5);
+  border-radius: 3px;
+  padding: 1px 5px;
+}
+
+.drawer:hover {
+  background: rgba(244,239,221,0.06);
+  color: var(--paper-white);
+}
+
+.drawer.active {
+  background: var(--parchment);
+  color: var(--forest-dark);
+  border-color: var(--parchment);
+  font-weight: 600;
+}
+
+.drawer.active .drawer-label {
+  color: var(--stamp-red);
+  border-color: var(--stamp-red);
+}
+
+.cabinet-foot {
+  padding: 16px 22px 0;
+  border-top: 1px solid rgba(216,189,126,0.25);
+  font-size: 11px;
+  color: rgba(244,239,221,0.55);
+  line-height: 1.6;
+}
+
+.cabinet-foot p { margin: 0; }
+
+/* ------------------------------------------------------------------ */
+/* Main content — "the reading room"                                   */
+/* ------------------------------------------------------------------ */
+
+.reading-room {
+  padding: 38px 44px 60px;
+  max-width: 1080px;
+}
+
+.view { display: none; }
+.view.active { display: block; }
+
+.view-head {
+  position: relative;
+  margin-bottom: 26px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.view-head h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--forest-dark);
+}
+
+.view-head p {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.card-footer {
+  padding: 14px 18px;
+  border-top: 1px solid var(--rule-line);
+  background: var(--parchment-2);
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ------------------------------------------------------------------ */
+/* Stat grid (dashboard)                                               */
+/* ------------------------------------------------------------------ */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.stat-card {
+  background: var(--paper-white);
+  border: 1px solid var(--rule-line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.stat-card .stat-value {
+  font-family: 'Lora', serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--forest-dark);
+  line-height: 1;
+}
+
+.stat-card .stat-label {
+  margin-top: 8px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.stat-card.warn .stat-value { color: var(--stamp-red); }
+
+/* ------------------------------------------------------------------ */
+/* Cards (index-card styled containers)                                */
+/* ------------------------------------------------------------------ */
+
+.card {
+  background: var(--paper-white);
+  border: 1px solid var(--rule-line);
+  border-radius: var(--radius);
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-tab {
+  display: inline-block;
+  background: var(--forest);
+  color: var(--parchment);
+  font-family: 'Lora', serif;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 7px 16px;
+  border-radius: 0 0 4px 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Tables ("the ledger")                                               */
+/* ------------------------------------------------------------------ */
+
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ledger-table th, .ledger-table td {
+  text-align: left;
+  padding: 11px 18px;
+  border-bottom: 1px solid var(--rule-line);
+  font-size: 13.5px;
+}
+
+.ledger-table th {
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  background: var(--parchment-2);
+}
+
+.ledger-table tbody tr:hover { background: rgba(184,149,74,0.07); }
+.ledger-table tbody tr:last-child td { border-bottom: none; }
+
+.empty-note {
+  padding: 22px 18px;
+  color: var(--ink-soft);
+  font-style: italic;
+  font-size: 13.5px;
+}
+
+/* due-date "stamp" — the signature element */
+.stamp {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  transform: rotate(-2deg);
+  letter-spacing: 0.03em;
+}
+
+.stamp-ok    { color: var(--green-ok);  background: var(--green-ok-bg); }
+.stamp-late  { color: var(--stamp-red); background: var(--stamp-red-bg); }
+.stamp-done  { color: var(--ink-soft);  background: var(--parchment-2); border-style: dashed; }
+
+/* ------------------------------------------------------------------ */
+/* Buttons                                                              */
+/* ------------------------------------------------------------------ */
+
+.btn {
+  font-weight: 600;
+  font-size: 13px;
+  padding: 9px 16px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.08s ease, opacity 0.15s ease;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background: var(--forest);
+  color: var(--paper-white);
+}
+.btn-primary:hover { background: var(--forest-dark); }
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--rule-line);
+  color: var(--ink);
+}
+.btn-ghost:hover { border-color: var(--ink-soft); }
+
+.btn-danger {
+  background: transparent;
+  color: var(--stamp-red);
+  border-color: var(--stamp-red-bg);
+}
+.btn-danger:hover { background: var(--stamp-red-bg); }
+
+.btn-sm { padding: 5px 11px; font-size: 12px; }
+
+.row-actions { display: flex; gap: 6px; justify-content: flex-end; }
+
+/* ------------------------------------------------------------------ */
+/* Forms                                                                */
+/* ------------------------------------------------------------------ */
+
+.search-input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--rule-line);
+  border-radius: var(--radius);
+  background: var(--paper-white);
+  margin-bottom: 16px;
+  color: var(--ink);
+}
+.search-input:focus { outline: 2px solid var(--brass); outline-offset: 1px; }
+
+.inline-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  padding: 18px;
+  flex-wrap: wrap;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 180px;
+}
+
+.field label {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.field input, .field select, .field textarea {
+  padding: 9px 12px;
+  border: 1px solid var(--rule-line);
+  border-radius: var(--radius);
+  background: var(--paper-white);
+  color: var(--ink);
+}
+
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: 2px solid var(--brass);
+  outline-offset: 1px;
+}
+
+.field-hint { font-size: 11px; color: var(--ink-soft); }
+
+/* ------------------------------------------------------------------ */
+/* Modal                                                                */
+/* ------------------------------------------------------------------ */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20,30,25,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+/* IMPORTANT: without this rule, the [hidden] attribute gets silently
+   overridden by "display: flex" above, leaving this full-screen overlay
+   visible (and blocking every click on the page) at all times. */
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal {
+  background: var(--paper-white);
+  width: 100%;
+  max-width: 460px;
+  border-radius: var(--radius);
+  box-shadow: 0 24px 60px -10px rgba(0,0,0,0.4);
+  overflow: hidden;
+}
+
+.modal-tab {
+  background: var(--forest);
+  color: var(--parchment);
+  font-family: 'Lora', serif;
+  font-weight: 600;
+  padding: 14px 20px;
+}
+
+#modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Toast                                                                */
+/* ------------------------------------------------------------------ */
+
+.toast {
+  position: fixed;
+  top: 22px;
+  right: 26px;
+  background: var(--forest-dark);
+  color: var(--paper-white);
+  padding: 12px 18px;
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  box-shadow: 0 10px 30px -8px rgba(0,0,0,0.45);
+  z-index: 100;
+  border-left: 4px solid var(--brass);
+}
+
+.toast.error { border-left-color: var(--stamp-red); }
+
+/* ------------------------------------------------------------------ */
+/* Responsive                                                           */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 880px) {
+  .app { grid-template-columns: 1fr; }
+  .cabinet {
+    flex-direction: row;
+    align-items: center;
+    overflow-x: auto;
+    padding: 14px 12px;
+  }
+  .cabinet-brand { border-bottom: none; margin-bottom: 0; padding: 0 14px; }
+  .cabinet-foot { display: none; }
+  .drawers { flex-direction: row; }
+  .reading-room { padding: 24px 18px 50px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Library Ledger — Library Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../static/css/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- ============ SIDEBAR (looks like a card-catalog cabinet) ============ -->
+      <aside class="cabinet">
+        <div class="cabinet-brand">
+          <span class="cabinet-brand-mark">Lib</span>
+          <div>
+            <h1>The Library Ledger</h1>
+            <p>Management System</p>
+          </div>
+        </div>
+
+        <nav class="drawers">
+          <button class="drawer active" data-view="dashboard">
+            <span class="drawer-label">01</span> Dashboard
+          </button>
+          <button class="drawer" data-view="books">
+            <span class="drawer-label">02</span> Catalog
+          </button>
+          <button class="drawer" data-view="members">
+            <span class="drawer-label">03</span> Members
+          </button>
+          <button class="drawer" data-view="issue">
+            <span class="drawer-label">04</span> Issue &amp; Return
+          </button>
+          <button class="drawer" data-view="history">
+            <span class="drawer-label">05</span> Loan History
+          </button>
+        </nav>
+
+        <div class="cabinet-foot">
+          <p>Software Construction &amp; Development</p>
+          <p>Course Project</p>
+        </div>
+      </aside>
+
+      <!-- ============ MAIN CONTENT ============ -->
+      <main class="reading-room">
+        <div id="toast" class="toast" hidden></div>
+
+        <!-- ---------- DASHBOARD ---------- -->
+        <section class="view active" id="view-dashboard">
+          <header class="view-head">
+            <h2>Dashboard</h2>
+            <p>An at-a-glance index of the collection.</p>
+          </header>
+
+          <div class="stat-grid" id="stat-grid">
+            <!-- filled by JS -->
+          </div>
+
+          <div class="card">
+            <div class="card-tab">Overdue right now</div>
+            <table class="ledger-table" id="overdue-table">
+              <thead>
+                <tr>
+                  <th>Book</th>
+                  <th>Member</th>
+                  <th>Due</th>
+                  <th>Days late</th>
+                  <th>Fine</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <p class="empty-note" id="overdue-empty" hidden>
+              Nothing overdue. The shelves are calm.
+            </p>
+          </div>
+        </section>
+
+        <!-- ---------- BOOKS / CATALOG ---------- -->
+        <section class="view" id="view-books">
+          <header class="view-head">
+            <h2>Catalog</h2>
+            <p>Add, edit, or withdraw titles from the collection.</p>
+          </header>
+
+          <input
+            class="search-input"
+            id="book-search"
+            type="text"
+            placeholder="Search by title, author, ISBN, or category…"
+          />
+
+          <div class="card">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Author</th>
+                  <th>ISBN</th>
+                  <th>Category</th>
+                  <th>Copies</th>
+                  <th>Available</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="books-tbody"></tbody>
+            </table>
+            <p class="empty-note" id="books-empty" hidden>
+              No books match your search.
+            </p>
+            <div class="card-footer">
+              <button class="btn btn-primary" id="btn-new-book">
+                + Add Book
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- MEMBERS ---------- -->
+        <section class="view" id="view-members">
+          <header class="view-head">
+            <h2>Members</h2>
+            <p>Everyone holding a library card.</p>
+          </header>
+
+          <input
+            class="search-input"
+            id="member-search"
+            type="text"
+            placeholder="Search by name or email…"
+          />
+
+          <div class="card">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Joined</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="members-tbody"></tbody>
+            </table>
+            <p class="empty-note" id="members-empty" hidden>
+              No members match your search.
+            </p>
+            <div class="card-footer">
+              <button class="btn btn-primary" id="btn-new-member">
+                + Add Member
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- ISSUE & RETURN ---------- -->
+        <section class="view" id="view-issue">
+          <header class="view-head">
+            <h2>Issue &amp; Return</h2>
+            <p>Hand a book to a member, or take one back.</p>
+          </header>
+
+          <div class="card">
+            <div class="card-tab">Issue a book</div>
+            <form id="issue-form" class="inline-form">
+              <div class="field">
+                <label for="issue-book">Book</label>
+                <select id="issue-book" required></select>
+              </div>
+              <div class="field">
+                <label for="issue-member">Member</label>
+                <select id="issue-member" required></select>
+              </div>
+              <button class="btn btn-primary" type="submit">Issue Book</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-tab">Currently issued</div>
+            <table class="ledger-table" id="issued-table">
+              <thead>
+                <tr>
+                  <th>Book</th>
+                  <th>Member</th>
+                  <th>Issued</th>
+                  <th>Due</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="issued-tbody"></tbody>
+            </table>
+            <p class="empty-note" id="issued-empty" hidden>
+              No books are currently checked out.
+            </p>
+          </div>
+        </section>
+
+        <!-- ---------- HISTORY ---------- -->
+        <section class="view" id="view-history">
+          <header class="view-head">
+            <h2>Loan History</h2>
+            <p>Every issue and return on record.</p>
+          </header>
+
+          <div class="card">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Book</th>
+                  <th>Member</th>
+                  <th>Issued</th>
+                  <th>Due</th>
+                  <th>Returned</th>
+                  <th>Fine</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody"></tbody>
+            </table>
+            <p class="empty-note" id="history-empty" hidden>
+              No transactions yet.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ============ MODAL (shared by Add/Edit Book & Member forms) ============ -->
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <div class="modal" role="dialog" aria-modal="true">
+        <div class="modal-tab" id="modal-title">Add Book</div>
+        <form id="modal-form"></form>
+      </div>
+    </div>
+
+    <script src="../static/js/app.js"></script>
+  </body>
+</html>
